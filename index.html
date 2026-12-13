@@ -6394,4 +6394,11 @@ window.SkyWx=(function(){
 })();
 </script>
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<button id="vmBtn" type="button" style="position:fixed;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;padding:9px 14px;border-radius:999px;border:1px solid #ffffff55;background:#0b2a33;color:#fff;font:600 13px system-ui;box-shadow:0 3px 10px #0006;cursor:pointer"></button>
+<script>(function(){var m=document.querySelector('meta[name=viewport]'),b=document.getElementById('vmBtn'),asli=m.content,d=false;
+if(!matchMedia('(pointer:coarse)').matches){b.remove();return}
+try{d=localStorage.getItem('pltaDesktop')==='1'}catch(e){}
+m.content=d?'width=1280':asli;b.textContent=d?'\ud83d\udcf1 Mode HP':'\ud83d\udda5 Mode desktop';
+if(d){b.style.fontSize='26px';b.style.padding='16px 26px'}
+b.onclick=function(){try{localStorage.setItem('pltaDesktop',d?'0':'1')}catch(e){}location.reload()}})();</script>
 </body></html>
