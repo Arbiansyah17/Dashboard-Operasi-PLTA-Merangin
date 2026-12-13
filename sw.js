@@ -1,7 +1,7 @@
 // Service worker: simpan kerangka aplikasi agar terbuka cepat & tetap bisa dibuka saat sinyal lemah.
 // Data (Google Sheet, Windy, sensor) selalu diambil langsung dari jaringan.
-const CACHE = 'plta-merangin-v48c';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'plta-merangin-v48d';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
